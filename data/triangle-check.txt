@@ -1,0 +1,11 @@
+ordered projections checked exactly 10920
+apex, subdivisions, even, odd, full 35 12 2.842582180 7.696735807 2.842582180
+apex, subdivisions, even, odd, full 35 24 2.830264817 7.654011385 2.830264817
+apex, subdivisions, even, odd, full 35 48 2.827163691 7.643184587 2.827163691
+apex, subdivisions, even, odd, full 60 12 8.826248726 8.812237983 8.812237983
+apex, subdivisions, even, odd, full 60 24 8.786379265 8.782850915 8.782850915
+apex, subdivisions, even, odd, full 60 48 8.776337470 8.775452887 8.775452887
+apex, subdivisions, even, odd, full 80 12 16.104398594 9.563615160 9.563615160
+apex, subdivisions, even, odd, full 80 24 16.034912923 9.538927500 9.538927500
+apex, subdivisions, even, odd, full 80 48 16.017420503 9.532719823 9.532719823
+equilateral exact (generator Delta/2) 8.772981689857207

@@ -1,0 +1,544 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+
+\title[Efficient couplings in triangles]{Efficient Markovian couplings of reflected Brownian motion in right and isosceles triangles}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+A coupling of two reflected Brownian motions in a planar domain is efficient if their coupling time has exponential moments of every order below the spectral gap of the Neumann Laplacian. We construct time-homogeneous Markovian couplings of normally reflected Brownian motions that are efficient uniformly in the starting points in every triangle with an angle of at least $\pi/2$ and in every isosceles triangle, in particular in every acute isosceles triangle. In right triangles the construction combines an order-preserving mirror coupling for a coordinatewise order with independent motion until the two points become comparable; isosceles triangles are reduced to right triangles by folding along the median. We also show that the best co-adapted coupling rate tends to the spectral gap as a triangle approaches an isosceles one, and that a synchronous coupling preserving a fixed cone order exists only in triangles with an angle of at least $\pi/2$. Acute scalene triangles remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $D\subset\R^2$ be a polygon and let $\lambda(D)$ be the smallest positive eigenvalue of $-\frac12\Delta$ with Neumann boundary conditions on $D$; reflected Brownian motion is the diffusion with generator $\frac12\Delta$ and normal reflection on $\partial D$. A \emph{coupling} of two reflected Brownian motions $X,Y$ in $D$ is \emph{co-adapted} if each of $X,Y$ is a reflected Brownian motion with respect to the joint filtration, and \emph{Markovian} if in addition the pair $(X,Y)$ is a Markov process with respect to it~\cite[Section~2]{BK00}. The coupling time is $\tau=\inf\{t:X_t=Y_t\}$, and all couplings considered here are coalescing: $X=Y$ after $\tau$. For any coalescing coupling and an eigenfunction $f$ for $\lambda(D)$,
+\[
+ e^{-\lambda(D)t}\,|f(x)-f(y)|=|\E f(X_t)-\E f(Y_t)|\le2\|f\|_\infty\Pb(\tau>t),
+\]
+so no coupling time can have an exponential tail faster than $e^{-\lambda(D)t}$ for starts with $f(x)\ne f(y)$. Burdzy and Kendall~\cite{BK00} called a Markovian coupling \emph{efficient} when this rate is attained for some starting points, showed that the mirror coupling is efficient in strictly obtuse triangles~\cite[Theorem~3.7(i)]{BK00} and that it is not efficient in acute triangles with three distinct angles~\cite[Theorem~3.7(ii)]{BK00}. Problem~4 of Burdzy's list~\cite{Bur} asks whether in an acute triangle one can construct two reflected Brownian motions started from different points with $\tau<\infty$ almost surely and, for every $\varepsilon>0$, $\Pb(\tau>t)\le e^{-(\mu_2-\varepsilon)t}$ for large $t$, where $\mu_2$ is the first positive Neumann eigenvalue; with the generator $\frac12\Delta$ used here the rate is $\lambda(D)$. Read literally, the question is answered in every triangle by a maximal coupling, which is not co-adapted (see below); as in~\cite{BK00}, we read it as a question about co-adapted couplings, for which efficiency is not automatic. The question for generic acute triangles remains open.
+
+Efficiency in~\cite{BK00} is pointwise. We say that a coupling is \emph{uniformly efficient}, a stronger property, if for every $0<r<\lambda(D)$,
+\[
+ \sup_{x,y\in D}\E_{x,y}e^{r\tau}<\infty .
+\]
+
+\begin{theorem}\label{thm:right}
+In every right triangle there is a time-homogeneous Markovian coupling of reflected Brownian motions that is uniformly efficient.
+\end{theorem}
+
+\begin{theorem}\label{thm:isosceles}
+In every isosceles triangle there is a time-homogeneous Markovian coupling of reflected Brownian motions that is uniformly efficient.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:right} uses only that a suitably rotated triangle is a lattice for the coordinatewise order, and so it gives the same conclusion for every triangle with an angle of at least $\pi/2$ (Corollary~\ref{cor:nonacute}).
+
+Theorem~\ref{thm:isosceles} gives efficient Markovian couplings in acute triangles, among them the equilateral triangle. For triangles close to an isosceles triangle we have a quantitative statement. Let $\kappa(D)$ be the supremum of the rates $r$ for which some co-adapted coupling (auxiliary randomness and a deterministic clock allowed) satisfies $\sup_{x,y}\Pb_{x,y}(\tau>t)\le Ce^{-rt}$.
+
+\begin{theorem}\label{thm:approx}
+Let $D_0$ be a nondegenerate isosceles triangle of diameter one and $\lambda_0=\lambda(D_0)$. There are $C,\delta_0>0$ such that for every triangle $D$ whose vertices are within $\delta<\delta_0$ of the corresponding vertices of $D_0$,
+\[
+ \lambda_0-C\,\frac{\log\log(1/\delta)}{\log(1/\delta)}\le\kappa(D)\le\lambda(D)=\lambda_0+O(\delta).
+\]
+\end{theorem}
+
+The lattice property behind Theorem~\ref{thm:right} holds after a rotation only when the triangle has an angle of at least $\pi/2$ (a side whose tangent has coordinates of opposite signs is not closed under the coordinatewise maximum), and the next result shows that in acute triangles no cone order is preserved even by the synchronous coupling. Neither statement excludes other couplings.
+
+\begin{proposition}\label{prop:cone}
+A triangle admits a closed, solid, pointed convex cone $K$ such that the order $x\le_K y\iff y-x\in K$ is preserved, for all starting points, by synchronously driven normally reflected Brownian motions, if and only if one of its angles is at least $\pi/2$.
+\end{proposition}
+
+The sufficiency in Proposition~\ref{prop:cone} follows from~\cite[Theorem~2.2]{Ata01}; for strictly obtuse triangles the invariance of the synchronous coupling is in~\cite[proof of Theorem~3.1]{BB99} and in the proof of~\cite[Theorem~3.4]{BK00}. Without co-adaptation the question is easy: for a maximal coupling~\cite{Gri75,Pit76,SS90}, $\Pb(\tau>t)$ is the total variation distance between the laws at time $t$, which decays at rate $\lambda(D)$ in every triangle, but such a coupling uses future information.
+
+Section~\ref{sec:right} proves Theorem~\ref{thm:right}, Section~\ref{sec:isosceles} Theorem~\ref{thm:isosceles}, Section~\ref{sec:approx} Theorem~\ref{thm:approx}, and Section~\ref{sec:cone} Proposition~\ref{prop:cone}. Section~\ref{sec:numerics} records a numerical check.
+
+\section{Right triangles}\label{sec:right}
+
+Place the legs of the right triangle on the axes and reverse the vertical coordinate, so that the closed triangle is
+\[
+ H=\{(u,v):\ u\ge0,\ v\le0,\ u/a-v/b\le1\}\qquad(a,b>0),
+\]
+and order $\R^2$ coordinatewise: $p\le q$ if $p_1\le q_1$ and $p_2\le q_2$.
+
+\begin{lemma}\label{lem:lattice}
+$H$ is closed under coordinatewise minimum and maximum, and the Euclidean projection $\Pi_H$ onto $H$ is order preserving.
+\end{lemma}
+
+\begin{proof}
+For $p,q\in H$, the coordinatewise maximum is obtained from the point with the larger $u$ by increasing its $v$, and the minimum from the point with the smaller $v$ by decreasing its $u$; both moves keep $u/a-v/b\le1$ and the axis constraints. For $p\le q$ let $A=\Pi_Hp$, $B=\Pi_Hq$. Replacing $(A,B)$ by their coordinatewise minimum and maximum does not increase $|p-A|^2+|q-B|^2$: in a coordinate where $A$ and $B$ are in reversed order relative to $p\le q$, expanding the two squares shows that swapping them does not increase the sum. Both new points lie in $H$, so uniqueness of the projections gives $A\le B$.
+\end{proof}
+
+\begin{lemma}\label{lem:mirror}
+For $x\le y$ in $H$, the mirror coupling (the second motion driven by $(I-2ee^{T})\,dB$ where $e$ is the unit vector along $Y-X$, synchronous after the meeting time) satisfies $X_t\le Y_t$ for all $t$ almost surely.
+\end{lemma}
+In lip domains whose defining functions have Lipschitz constants strictly less than~$1$, the mirror coupling preserves the coordinatewise order of the frame rotated by $\pi/4$~\cite[Proposition~2]{AB04}; in that frame $H$ is the borderline case, with Lipschitz constant exactly~$1$.
+
+\begin{proof}
+For a closed convex set $G$ and $z\in G$ let
+$N_G(z)=\{\nu:\ \nu\cdot(w-z)\ge0\ \text{for all }w\in G\}$ be the cone of inward normals,
+so that $N_G(z)=\{0\}$ at interior points. Given a Brownian motion $B$ and a bounded
+measurable matrix field $\Sigma$, a solution of the reflected equation in $G$ is a
+continuous adapted $G$-valued process with
+\[
+ U_t=U_0+\int_0^t\Sigma(U_s)\,dB_s+K_t,\qquad K_t=\int_0^t n_s\,d|K|_s,\quad n_s\in N_G(U_s),\ |n_s|=1,
+\]
+where $K$ is continuous and of locally bounded variation with $K_0=0$; in particular $|K|$
+increases only when $U\in\partial G$. If $U'$ is a second solution driven by the same $B$,
+the definition gives
+\begin{equation}\label{eq:mono}
+ (U_s-U'_s)\cdot dK_s\le0,\qquad (U'_s-U_s)\cdot dK'_s\le0 .
+\end{equation}
+
+\emph{The product set.} We work on $G=H\times H\subset\R^4$. If $(\nu,\mu)\in N_{H\times H}(x,y)$,
+taking $w=(z,y)$ and $w=(x,z)$ with $z\in H$ shows $\nu\in N_H(x)$ and $\mu\in N_H(y)$; the
+converse inclusion is clear. Hence $N_{H\times H}(x,y)=N_H(x)\times N_H(y)$, and the Euclidean
+projection onto $H\times H$ is $(x,y)\mapsto(\Pi_Hx,\Pi_Hy)$. Writing $K=(K^X,K^Y)$ and
+$n_s=(n^X_s,n^Y_s)$, each of $X,Y$ is thus reflected only on its own visits to $\partial H$,
+with $dK^X_s=n^X_s\,d|K|_s$, $n^X_s\in N_H(X_s)$, and the same for $Y$.
+
+\emph{The localized equation.} Fix $\eta>0$ and a smooth $\chi_\eta:[0,\infty)\to[0,1]$ with
+$\chi_\eta=0$ on $[0,\eta/4]$ and $\chi_\eta=1$ on $[\eta/2,\infty)$. Put
+\[
+ R_\eta(x,y)=I-2\chi_\eta(|y-x|)\frac{(y-x)(y-x)^{T}}{|y-x|^2},\qquad
+ \Sigma_\eta(x,y)=\begin{pmatrix}I\\ R_\eta(x,y)\end{pmatrix}\in\R^{4\times2}.
+\]
+$\Sigma_\eta$ is bounded and Lipschitz. The reflected equation $(E_\eta)$ in $H\times H$ with
+coefficient $\Sigma_\eta$ has a pathwise unique strong solution
+$U^\eta=(X^\eta,Y^\eta)=\mathcal S_\eta(U_0,B)$ for a measurable map $\mathcal S_\eta$: this is
+\cite[Theorem~5]{Slo93} (Lipschitz bounded coefficients, domains satisfying the conditions (A)
+and (B) of Lions and Sznitman, which hold for every bounded convex set with nonempty interior), and
+for convex domains it goes back to~\cite{Tan79}; see also~\cite{LS84}. For the mirror coupling itself, existence, pathwise uniqueness and the strong Markov property in planar domains with piecewise smooth boundary and convex corners are~\cite[Theorem~2 and Corollary~2]{AB04}; we give the short argument in the form needed below. We need uniqueness in a slightly more general form; it is a three-line computation. Let $U,U'$ solve reflected
+equations in $H\times H$ with Lipschitz coefficients $\Sigma,\Sigma'$ (constant $L$), the same
+$B$ and the same $\mathcal F_0$-measurable start, and suppose $\Sigma(U'_s)=\Sigma'(U'_s)$ for
+$s\le\rho$, where $\rho$ is a stopping time. By It\^o's formula and~\eqref{eq:mono},
+\[
+ \E|U-U'|^2_{t\wedge\rho}\le\E\int_0^{t\wedge\rho}|\Sigma(U_s)-\Sigma(U'_s)|^2ds
+ \le L^2\int_0^t\E|U-U'|^2_{s\wedge\rho}\,ds,
+\]
+so $U=U'$ on $[0,\rho]$ by Gronwall's lemma.
+
+Let $\eta'<\eta<|y-x|$ and let $\rho$ be the first time the separation of $U^{\eta'}$ is at
+most $\eta$. Up to $\rho$ the separation of $U^{\eta'}$ is at least $\eta\ge\eta/2>\eta'/2$, so
+$\Sigma_{\eta'}(U^{\eta'})=\Sigma_\eta(U^{\eta'})$ there, and the uniqueness statement gives
+$U^{\eta'}=U^\eta$ on $[0,\rho]$; in particular $\rho$ is also the first time the separation of
+$U^\eta$ is at most $\eta$. We write $U=(X,Y)$ for the common process and
+$\sigma_\eta=\inf\{t:\ |Y_t-X_t|\le\eta\}$.
+Up to $\sigma_\eta$ the process $U$ is the mirror coupling: $dX=dB+dK^X$ and
+$dY=(I-2ee^{T})dB+dK^Y$ with $e=(Y-X)/|Y-X|$. Atar's invariance theorem~\cite[Theorem~2.2]{Ata01} concerns two solutions of the Skorokhod problem for one common path and does not apply here. The proof of~\cite[Proposition~2]{AB04} uses that the two particles cannot lie on the same side, which fails for $H$. We argue directly.
+
+\emph{Order up to $\sigma_\eta$.} For $z\in\R^2$ let $z^-=(\max(-z_1,0),\max(-z_2,0))$ and
+$\varphi(z)=|z^-|^2$, the squared distance from $z$ to the closed quadrant. For $x,y\in H$ and
+$z=y-x$ we have $x\wedge y=x-z^-$ and $x\vee y=y+z^-$, and both points lie in $H$ by
+Lemma~\ref{lem:lattice}. Hence for $\nu\in N_H(x)$ and $\mu\in N_H(y)$
+\begin{equation}\label{eq:latt}
+ \nu\cdot z^-=-\nu\cdot(x\wedge y-x)\le0,\qquad \mu\cdot z^-=\mu\cdot(x\vee y-y)\ge0 .
+\end{equation}
+Let $Z=Y-X$ and $W=\int e\cdot dB$, a standard Brownian motion on $[0,\sigma_\eta]$. Then
+$dZ=-2e\,dW+dK^Y-dK^X$ and $d\langle Z_i\rangle=4e_i^2\,dt$. The function $\psi(s)=(s^-)^2$ is convex and $C^1$ with $\psi'(s)=-2s^-$ and $\psi''=2\mathbf 1_{(-\infty,0)}$ in the sense of distributions. Applying the It\^o--Tanaka formula~\cite[Chapter~VI, Theorem~(1.5)]{RY99} to $\psi(Z_i)$ for $i=1,2$ and rewriting the local-time term with the occupation times formula~\cite[Chapter~VI, Corollary~(1.6)]{RY99}, we get, with $\varphi(Z)=\psi(Z_1)+\psi(Z_2)$,
+\[
+ d\varphi(Z)=-2Z^-\cdot dZ+\sum_i\mathbf 1_{\{Z_i<0\}}\,d\langle Z_i\rangle
+ =-\frac{4\varphi(Z)}{|Z|}\,dW+\frac{4\varphi(Z)}{|Z|^2}\,dt
+ -2Z^-\cdot n^Y\,d|K|+2Z^-\cdot n^X\,d|K|,
+\]
+because $Z^-\cdot e=-\varphi(Z)/|Z|$ and $\sum_i\mathbf 1_{\{Z_i<0\}}e_i^2=\varphi(Z)/|Z|^2$. By
+\eqref{eq:latt} the last two terms are $\le0$. The integrand of $dW$ is bounded by $4|Z|\le4\operatorname{diam}H$,
+and $|Z|\ge\eta$ on $[0,\sigma_\eta]$, while $\varphi(Z_0)=0$ because $x\le y$. Therefore
+\[
+ \E\varphi(Z_{t\wedge\sigma_\eta})\le\frac4{\eta^2}\,\E\int_0^{t\wedge\sigma_\eta}\varphi(Z_s)\,ds
+ \le\frac4{\eta^2}\int_0^t\E\varphi(Z_{s\wedge\sigma_\eta})\,ds ,
+\]
+and Gronwall's lemma gives $\varphi(Z_{t\wedge\sigma_\eta})=0$ almost surely. By continuity this holds for
+all $t$ at once, that is, $X_t\le Y_t$ for $t\le\sigma_\eta$.
+
+\emph{Letting $\eta\downarrow0$.} Let $\tau=\lim_{\eta\downarrow0}\sigma_\eta$. Then
+$X_t\le Y_t$ and $X_t\ne Y_t$ for $t<\tau$. Let $\Gamma$ be the Skorokhod map of $H$, which is
+well defined on continuous paths~\cite{Tan79}, see also~\cite{LS84}; uniqueness also follows
+from~\eqref{eq:mono} with $\Sigma=\Sigma'=0$), and set
+\[
+ \beta_t=\int_0^t R_s\,dB_s,\qquad R_s=I-2e_se_s^{T}\ (s<\tau),\quad R_s=I\ (s\ge\tau).
+\]
+$R_s$ is orthogonal, so $\beta$ is a Brownian motion by L\'evy's characterization~\cite[Chapter~IV, \S3]{RY99}. On each
+$[0,\sigma_\eta]$ the pair solves the Skorokhod problems for $x+B$ and $y+\beta$, so
+$X=\Gamma(x+B)$ and $Y=\Gamma(y+\beta)$ there. We take these formulas as the definition of $(X,Y)$
+on all of $[0,\infty)$. If $\tau<\infty$, then $|Y_\tau-X_\tau|=\lim_\eta\eta=0$. After $\tau$ the
+two inputs have the same increments, and by the restart property
+$\Gamma(w)_{\tau+\cdot}=\Gamma\big(\Gamma(w)_\tau+w_{\tau+\cdot}-w_\tau\big)$ we get $Y=X$ on
+$[\tau,\infty)$. So $(X,Y)$ is the mirror coupling, synchronous after the meeting time $\tau$,
+both components are reflected Brownian motions in $H$ for the filtration of $B$, and $X\le Y$ for
+all $t$.
+
+\emph{Strong Markov property.} The construction defines a measurable map $\mathcal S$ with
+$U=\mathcal S(U_0,B)$: it is $\mathcal S_\eta$ up to $\sigma_\eta$ for $\eta=1/k$, $k\to\infty$,
+followed by $\Gamma$ after $\tau$. Let $S$ be a stopping time of a filtration in which $B$ is a
+Brownian motion and $U$ is adapted, and let $\tilde B=B_{S+\cdot}-B_S$ on $\{S<\infty\}$. This is
+a Brownian motion independent of $\mathcal F_S$. On $\{S\ge\tau\}$, $U_{S+\cdot}=
+(\Gamma(X_S+\tilde B),\Gamma(X_S+\tilde B))=\mathcal S(U_S,\tilde B)$. On $\{S<\tau\}$ and for every $\eta=1/k<|Y_S-X_S|$, the shifted
+process solves $(E_\eta)$ driven by $\tilde B$ from the $\mathcal F_S$-measurable point $U_S$ up to
+its first separation $\eta$, and so does $\mathcal S_\eta(U_S,\tilde B)$, because $U_S$ is
+independent of $\tilde B$. By the uniqueness statement above (with an $\mathcal F_S$-measurable
+start) the two agree, so the shifted meeting time is $\tau-S$. Hence
+$U_{S+\cdot}=\mathcal S(U_S,\tilde B)$ a.s., and
+$\E[\Phi(U_{S+\cdot})\mid\mathcal F_S]=\E_{U_S}\Phi$ for bounded measurable $\Phi$, where
+$\Pb_u$ is the law of $\mathcal S(u,B)$. Thus the concatenated pair is a time-homogeneous strong
+Markov process with $X\le Y$.
+
+\end{proof}
+
+\begin{lemma}\label{lem:ordered}
+There is $C$ such that for ordered starts $x\le y$ in $H$, the mirror coupling satisfies $\Pb(\tau>t)\le Ce^{-\lambda(H)t}$ for $t\ge1$.
+\end{lemma}
+
+\begin{proof}
+Let $h(u,v)=u+v$. For $p\le q$ we have $|q-p|\le h(q)-h(p)$, so by Lemma~\ref{lem:mirror}
+\[
+ \E|Y_t-X_t|\le P_th(y)-P_th(x)\le C e^{-\lambda(H)t}\qquad(t\ge1),
+\]
+where $P_t$ is the Neumann heat semigroup of $H$; the last inequality follows by evolving the mean-zero part of $h$ in $L^2$ and using the fixed-time $L^2\to L^\infty$ smoothing of the Neumann heat kernel on the bounded triangle. In any convex polygon, before the meeting time the distance in the mirror coupling is $\rho_0+2W_t-A_t$, with $W$ a standard one-dimensional Brownian motion, the projection of the driving noise on the unit vector from $Y$ to $X$, and $A$ a nondecreasing process: the interior It\^o correction vanishes because the relative noise is radial, and convexity gives the sign of the boundary terms~\cite{BK00}. Hence, from separation $\rho_0$, the probability of surviving one more unit of time is at most $2\Phi(\rho_0/2)-1\le\rho_0/\sqrt{2\pi}$, by comparison with the first passage of $\rho_0+2W$ at $0$. Conditioning at time $t$ gives the claim.
+This is the argument of~\cite[proof of Theorem~3.7(i)]{BK00}, made uniform in the starting points.
+\end{proof}
+
+For starts that are not comparable, the pair $(x,y)$ lies in one of the two open sets $\{x_1<y_1,\ x_2>y_2\}$, $\{x_1>y_1,\ x_2<y_2\}$ of $H\times H$, each disjoint from its image under the swap $(x,y)\mapsto(y,x)$.
+
+\begin{lemma}\label{lem:exit}
+Let $A$ be one of these components and $\sigma$ the first exit time of independent reflected Brownian motions $(X,Y)$ in $H$ from $A$. Then $\sup_{(x,y)\in A}\Pb_{x,y}(\sigma>t)\le Ce^{-\lambda(H)t}$ for $t\ge1$.
+\end{lemma}
+
+\begin{proof}
+Let $g$ be in the form domain $\{g\in H^1(H\times H):g=0\text{ quasi-everywhere off }A\}$ of the product motion killed on leaving $A$ (reflected on the outer boundary $\partial(H\times H)$). Set $\tilde g(x,y)=g(x,y)-g(y,x)$. The two terms have disjoint supports, $\tilde g$ has integral zero, and its squared norm and Dirichlet energy are twice those of $g$. By the variational characterization and tensorization, the Neumann gap of the product motion on $H\times H$ is $\lambda(H)$, so the Rayleigh quotient of $g$ is at least $\lambda(H)$. Hence the killed semigroup decays in $L^2$ at rate $\lambda(H)$, and since its kernel at a fixed positive time is dominated by the bounded product kernel, so that $Q_t1_A(x)\le\|p_1(x,\cdot)\|_2\,\|Q_{t-1}1_A\|_2$, the survival probability satisfies the stated bound, also for starts on the outer reflecting faces.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:right}]
+Run the motions independently while they are incomparable, by the mirror coupling while they are ordered, and synchronously after they meet; at a tie in a coordinate the pair is comparable. By Lemma~\ref{lem:mirror} an ordered pair stays ordered, so the strategy is determined by the current state and the coupling is time-homogeneous and Markovian. The entrance time into the ordered region and the remaining mirror time have exponential moments of every order below $\lambda(H)$, uniformly in their starting states, by Lemmas~\ref{lem:exit} and~\ref{lem:ordered}; conditioning at the entrance time proves the theorem. For later use we record the restart property of this coupling. It is $\mathcal S'(U_0,B,B')$, where $B'$ is an independent Brownian motion driving $Y$ in the incomparable region; the first entrance time into the ordered region is a hitting time, and after it the process is the pair of Lemma~\ref{lem:mirror} restarted. The argument at the end of the proof of Lemma~\ref{lem:mirror} therefore gives $U_{S+\cdot}=\mathcal S'(U_S,B_{S+\cdot}-B_S,B'_{S+\cdot}-B'_S)$ for every stopping time $S$ of any filtration in which $(B,B')$ is a Brownian motion and $U$ is adapted.
+\end{proof}
+
+\begin{corollary}\label{cor:nonacute}
+In every triangle with an angle of at least $\pi/2$ there is a time-homogeneous Markovian coupling
+of reflected Brownian motions that is uniformly efficient.
+\end{corollary}
+
+\begin{proof}
+Let $\theta\in[\pi/2,\pi)$ be the angle at a vertex. Place this vertex at the origin with the two
+sides through it along $(1,0)$ and $(\cos\theta,-\sin\theta)$, and call the closed triangle $D$.
+The sides have the tangents $(1,0)$, $(-\cos\theta,\sin\theta)$ and
+$(a-c\cos\theta,\,c\sin\theta)$, where $a,c>0$ are the lengths of the two sides at the origin,
+and all three lie in the closed quadrant because $\cos\theta\le0$. A closed half-plane whose
+boundary line has a tangent in the closed quadrant can be written as
+$\{\alpha p_1-\beta p_2\le\omega\}$ with $\alpha,\beta$ of the same sign. If
+$\alpha,\beta\ge0$ and $p,q$ lie in it, then
+$\alpha\max(p_1,q_1)-\beta\max(p_2,q_2)\le\alpha p_1-\beta p_2\le\omega$ when the first maximum is
+attained at $p$, and $\alpha\min(p_1,q_1)-\beta\min(p_2,q_2)\le\alpha p_1-\beta p_2\le\omega$ when
+the second minimum is attained at $p$; the case $\alpha,\beta\le0$ is symmetric. So each of the
+three half-planes, and therefore $D$, is closed under coordinatewise minimum and maximum. Together with convexity, this is the only property of $H$ used in Section~\ref{sec:right}. The second half of the proof of
+Lemma~\ref{lem:lattice} (order preservation of the projection), the proof of
+Lemma~\ref{lem:mirror} (which uses only this lattice property and convexity), Lemma~\ref{lem:ordered}
+with $h(u,v)=u+v$, Lemma~\ref{lem:exit}, and the proof of Theorem~\ref{thm:right} therefore apply
+with $H$ replaced by $D$ and $\lambda(H)$ by $\lambda(D)$.
+\end{proof}
+
+\begin{remark}
+For strictly obtuse triangles, Burdzy and Kendall proved that the mirror coupling is efficient in their pointwise sense~\cite[Definition~3.6 and Theorem~3.7(i)]{BK00}. Their proof already shows that, for suitable starting points, the mirror coupling keeps the direction of $Y-X$ between the directions of the two sides at the obtuse vertex, and it bounds $\Pb(\tau>t)$ through the expectation of a linear functional of $Y-X$, as in Lemma~\ref{lem:ordered}. Atar and Burdzy proved that in a lip domain whose defining functions have Lipschitz constants strictly less than~$1$ the mirror coupling preserves the coordinatewise order of the frame rotated by $\pi/4$~\cite[Proposition~2]{AB04}. A strictly obtuse triangle is such a domain once the arc of its side directions is centred on the horizontal axis; the corresponding order is a quadrant order whose interior contains every side direction. In the frame of Corollary~\ref{cor:nonacute} one side lies on an edge of the quadrant, the borderline case excluded in~\cite{AB04}, and every right triangle is borderline in every frame. Corollary~\ref{cor:nonacute} adds the borderline case of the order preservation (Lemma~\ref{lem:mirror}), in particular right triangles, and uniformity in the starting points. Obtuse isosceles triangles are also covered by Theorem~\ref{thm:isosceles}. By Proposition~\ref{prop:cone}, the triangles of Corollary~\ref{cor:nonacute} are exactly those that admit a cone order preserved by the synchronous coupling.
+\end{remark}
+
+\section{Isosceles triangles}\label{sec:isosceles}
+
+Let $D$ be an isosceles triangle, $J$ the reflection in its median, $H$ one closed half (a right triangle), and $F:D\to H$ the folding map. Let $\lambda_{DN}$ be the smallest eigenvalue of $-\frac12\Delta$ on $H$ with Dirichlet condition on the median and Neumann condition on the other two sides.
+
+\begin{lemma}\label{lem:fold}
+$F$ maps reflected Brownian motion on $D$ to reflected Brownian motion on $H$, and $\lambda(D)=\min\{\lambda(H),\lambda_{DN}\}$.
+\end{lemma}
+
+\begin{proof}
+The folded transition density is the sum of the two image densities, which is the Neumann heat kernel of $H$ (equivalently, even extension of functions on $H$ doubles both the Neumann form and the squared norm); since $p^D_t(Jx,Jz)=p^D_t(x,z)$, $F(X)$ is Markov by Dynkin's criterion. Decomposing $H^1(D)$ into even and odd functions, the odd ones having zero trace on the median, gives the eigenvalue formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:isosceles}]
+Choose coordinates with the median on $\{p_1=0\}$, so that $J(p_1,p_2)=(-p_1,p_2)$,
+$H=D\cap\{p_1\ge0\}$ and $F(p)=(|p_1|,p_2)$. $H$ is congruent to the triangle of Section~\ref{sec:right} by an isometry $\iota$ taking the median and the half base to the two legs; by ``the coupling of Theorem~\ref{thm:right} in $H$'' we mean its image under $\iota^{-1}$, which is again a time-homogeneous Markovian coupling of reflected Brownian motions in $H$. For a continuous path $w$ in $H$, call the connected
+components of $\{t\ge0:\ w_1(t)>0\}$ its excursions; the one containing $0$, if any, is the
+initial excursion. A non-initial excursion $I$ of length $|I|\in(0,\infty]$ gets the label
+$\ell(I)=(n,k)$, where $n=\min\{n\ge0:|I|>2^{-n}\}$ and $I$ is the $k$-th excursion in time order
+with this value of $n$. Only finitely many excursions longer than $2^{-n}$ start before a given
+time, so $\ell$ is injective and measurable. For $s\in\{\pm1\}$ and an array
+$\varepsilon=(\varepsilon_\ell)$ of signs let $\Lambda(w,s,\varepsilon)_t=(\sigma_tw_1(t),w_2(t))$,
+where $\sigma_t=s$ on the initial excursion, $\sigma_t=\varepsilon_{\ell(I)}$ on a non-initial
+excursion $I$, and $\sigma_t=1$ when $w_1(t)=0$. This is a continuous path in $D$ with
+$F\circ\Lambda=w$ (it is $J$ applied to $w$ on the excursions marked $-1$, in the style
+of~\cite{Wal78,BPY89}).
+
+\emph{Lemma A.} Let $\hat X$ be a reflected Brownian motion in $H$ from $F(x)$, let $s$ be the
+sign of $x_1$ (either sign if $x_1=0$), and let $\varepsilon$ be an array of independent fair signs
+independent of $\hat X$. Then $\Lambda(\hat X,s,\varepsilon)$ is a reflected Brownian motion in
+$D$ from $x$.
+
+\emph{Proof.} Let $X$ be a reflected Brownian motion in $D$ from $x$. By Lemma~\ref{lem:fold},
+$F(X)$ has the law of $\hat X$. Fix $0=t_0<t_1<\dots<t_m$. The transition probabilities of reflected Brownian motion in $D$ have densities, so almost surely $X_{t_i}\notin\{p_1=0\}$ for $i\ge1$; let $s_i$ be the sign of the first
+coordinate of $X_{t_i}$, put $s_0=s$, and let $h_i$ be the indicator that $F(X)$ visits the median
+in $(t_{i-1},t_i)$ (with $h_1=1$ if $x_1=0$). If $h_i=0$ then $s_i=s_{i-1}$ by continuity. For each
+$i$ let $\rho_i$ be the first visit to the median after $t_{i-1}$ if it occurs before $t_i$,
+and $\rho_i=\infty$ otherwise. This is a stopping time, and $X$ reflected by $J$ after $\rho_i$ is
+again a reflected Brownian motion from $x$, by the strong Markov property of reflected Brownian motion in $D$ (a Feller process) at $\rho_i$, $J(D)=D$
+and $JX_{\rho_i}=X_{\rho_i}$. This operation fixes $F(X)$, changes the sign of $s_is_{i-1}$ and
+keeps every other ratio $s_js_{j-1}$ (and changes nothing on $\{h_i=0\}$). The flips act on the
+allowed sign vectors simply transitively, with coordinates chosen by $F(X)$. So, conditionally on $F(X)$, the ratios $s_is_{i-1}$ with
+$h_i=1$ are independent fair signs and the others equal $1$. For
+$\Lambda(\hat X,s,\varepsilon)$ the same holds: if $h_i=1$, the times $t_{i-1}$ and $t_i$ lie in
+different excursions, and the sign at $t_i$ is a mark not used at earlier $t_j$. The two processes
+therefore have the same finite-dimensional distributions. \qed
+
+\emph{The coupling.} Let $(\hat X,\hat Y)$ be the coupling of Theorem~\ref{thm:right} in $H$ from
+$(F(x),F(y))$, driven by $(B,B')$ with $\hat{\mathcal F}_t$ the filtration they generate, and let
+$T$ be its meeting time, an $\hat{\mathcal F}$-stopping time after which $\hat X=\hat Y$. Let
+$\varepsilon^X,\varepsilon^Y$ be independent arrays of independent fair signs, independent of
+$(B,B')$. Put $X=\Lambda(\hat X,s_x,\varepsilon^X)$ and $Y_t=(\sigma^Y_t\hat Y_1(t),\hat Y_2(t))$,
+where
+(a) $\sigma^Y=s_y$ on the initial excursion of $\hat Y$,
+(b) $\sigma^Y=\varepsilon^Y_{\ell(I)}$ on a non-initial excursion $I$ of $\hat Y$ starting before $T$,
+and (c) $\sigma^Y=\sigma^X$ on non-initial excursions of $\hat Y$ starting at or after $T$, which are excursions
+of $\hat X$.
+In $D$, (c) says: from time $T$, $Y=X$ if $Y_T=X_T$, and otherwise $Y=JX$ until $X$ first visits
+the median and $Y=X$ afterwards. Let $\mathcal G_t$ be generated by $(B,B')$ and $(X,Y)$ up to
+time $t$.
+
+\emph{Lemma B.} (1) Conditionally on $\hat{\mathcal F}_\infty$, the marks used in (b) and the marks
+of the non-initial excursions of $\hat X$ are independent fair signs. (2) For each $t$,
+$\mathcal G_t$ and $\hat{\mathcal F}_\infty$ are conditionally independent given
+$\hat{\mathcal F}_t$; in particular $(B,B')$ is a $\mathcal G$-Brownian motion. (3) For every
+$\mathcal G$-stopping time $S$, conditionally on $\mathcal G_S\vee\hat{\mathcal F}_\infty$, the
+marks of the excursions of $\hat X$ starting after $S$, and those of the excursions of $\hat Y$
+starting in $(S,T)$, are independent fair signs.
+
+\emph{Proof.} (1) holds because labels are injective and the arrays are independent of
+$(B,B')$. Beyond $\hat{\mathcal F}_t$, $\mathcal G_t$ only adds the signs of the excursions that
+started before $t$. By (1) and rule (c), their conditional law given $\hat{\mathcal F}_\infty$ is
+that of independent fair signs on the components of $\{u\le t: \hat X_1(u)>0\}$ and of
+$\{u\le t\wedge T:\hat Y_1(u)>0\}$, with fixed initial signs and the copy rule (c). This law is a
+function of the folded paths up to time $t$, which proves (2). For $u<t$, the increment
+$B_t-B_u$ is $\hat{\mathcal F}_\infty$-measurable and independent of $\hat{\mathcal F}_u$, hence
+of $\mathcal G_u$ by (2). For constant $S=t$, (3) follows from (1): the marks in question carry
+other labels than the marks revealed by time $t$. For general $S$ let
+$S_n=(\lfloor2^nS\rfloor+1)2^{-n}$. For $A\in\mathcal G_S$, $C\in\hat{\mathcal F}_\infty$, a finite
+set $L$ of labels of $\hat X$-excursions with starts $g_\ell$, and signs $a\in\{\pm1\}^L$, the
+constant-time case on each $\{S_n=j2^{-n}\}$, where $A\cap\{S_n=j2^{-n}\}\in\mathcal G_{j2^{-n}}$,
+gives
+\[
+ \Pb\big(A\cap C\cap\{g_\ell>S_n\ \forall\ell\in L\}\cap\{\varepsilon^X_L=a\}\big)
+ =2^{-|L|}\,\Pb\big(A\cap C\cap\{g_\ell>S_n\ \forall\ell\in L\}\big).
+\]
+Let $n\to\infty$; since $S_n\downarrow S$, the events $\{g_\ell>S_n\}$ increase to
+$\{g_\ell>S\}$. The marks of $\hat Y$ are treated in the same way. Finally, a.s.\ no excursion
+starts exactly at $S$: by (2) and the restart property used below, the folded motion after $S$ is
+a reflected Brownian motion in $H$ started at $\hat X_S$, and from a point of the median it returns
+to the median at times arbitrarily close to $S$. Along the open side this is the one-dimensional
+reflected Brownian motion; at the two corners on the median it follows from Blumenthal's $0$--$1$
+law and Brownian scaling in the wedge. \qed
+
+\emph{Strong Markov property and co-adaptedness.} Let $S$ be a $\mathcal G$-stopping time and
+$\Phi$ bounded measurable on $C([0,\infty),D\times D)$; work on $\{S<\infty\}$. By Lemma~B(2),
+$(B,B')$ is a $\mathcal G$-Brownian motion, so by the restart property of the coupling of
+Theorem~\ref{thm:right} (the map $\mathcal S'$ in the proof of Theorem~\ref{thm:right}), $(\hat X,\hat Y)_{S+\cdot}$
+is that coupling started at $(F(X_S),F(Y_S))$ and driven by $(B,B')_{S+\cdot}-(B,B')_S$, which is
+independent of $\mathcal G_S$; its meeting time is $(T-S)^+$. The signs of $X_S,Y_S$ are
+$\mathcal G_S$-measurable and serve as initial signs. By Lemma~B(3) the marks of the excursions
+starting after $S$ are fresh fair signs given $\mathcal G_S\vee\hat{\mathcal F}_\infty$, and
+rule (c) applies after $T$. So $(X,Y)_{S+\cdot}$ is the construction above, started at
+$(X_S,Y_S)$, with fresh inputs independent of $\mathcal G_S$. Conditioning first on
+$\mathcal G_S\vee\hat{\mathcal F}_\infty$ and then on $\mathcal G_S$ gives
+\[
+ \E\big[\Phi\big((X,Y)_{S+\cdot}\big)\mid\mathcal G_S\big]=\E_{(X_S,Y_S)}\Phi ,
+\]
+where $\Pb_{(x,y)}$ is the law of the construction from $(x,y)$. Thus $(X,Y)$ is a
+time-homogeneous strong Markov process with respect to $\mathcal G$. The marks of $Y$ used under
+(a)--(c) are, given $\hat{\mathcal F}_\infty$, independent fair signs attached to distinct
+excursions of $\hat Y$, so by Lemma~A the first and second marginals of $\Pb_{(x,y)}$ are the laws
+of reflected Brownian motions in $D$ from $x$ and from $y$. Taking $\Phi(w)=f(w^{(1)}_s)$ gives $\E[f(X_{S+s})\mid\mathcal G_S]=\E_{(X_S,Y_S)}f(X_s)=P^D_sf(X_S)$, and similarly for $Y$, so each of $X,Y$ is a reflected Brownian motion in $D$ with respect to $\mathcal G$, although the folded pair is coupled nontrivially. Since $\mathcal G$ contains the filtration generated by $(X,Y)$ and the conditional expectations above are functions of $(X_S,Y_S)$, the same statements hold for that filtration and its stopping times.
+
+At time $T$ the two full states are equal or mirror images, and by rule~(c) either $Y=X$ from $T$ on, or $Y=JX$ until $X$ first visits the median, where they meet. The extra time is the exit time of $H$ for the motion killed on the median and reflected on the other sides, whose survival semigroup decays at rate $\lambda_{DN}$ in $L^2$ and is uniformly bounded at positive times by domination by the Neumann kernel; so it has uniformly bounded exponential moments of every order below $\lambda_{DN}$.  Conditioning at $T$ and Lemma~\ref{lem:fold} prove the theorem.
+\end{proof}
+
+\section{Triangles near an isosceles triangle}\label{sec:approx}
+
+\begin{lemma}\label{lem:sync}
+Let $G,G_0$ be convex domains at Hausdorff distance at most $\delta$ that contain a common ball of radius $\varrho>0$, and drive normally reflected Brownian motions $X$ in $G$ and $X_0$ in $G_0$ by the same Brownian motion, with $|X_0(0)-X(0)|\le\delta$. Then $\E|X_t-X_0(t)|^2\le\delta^2+C\delta(1+t)$, with $C$ depending on $\varrho$ and the diameters.
+\end{lemma}
+
+\begin{proof}
+In $|X_t-X_0(t)|^2$ only the boundary terms remain. Each is bounded by $2\delta$ times the corresponding local time increment, because every point of one domain is within $\delta$ of the inward side of each supporting line of the other. So $\E|X_t-X_0(t)|^2\le\delta^2+2\delta\,\E(L_t+L^0_t)$, where $L,L^0$ are the total variations of the reflection terms. For the centre $z$ of the common ball, It\^o's formula for $|X_t-z|^2$ gives $2\varrho\,\E L_t\le\operatorname{diam}(G)^2+2t$, because the inner product of $X_t-z$ with an inward unit normal at a contact point is at most $-\varrho$; the same holds for $L^0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:approx}]
+The upper bound $\kappa(D)\le\lambda(D)$ was noted in the introduction, and the affine map from $D_0$ to $D$ has derivative $I+O(\delta)$, so comparing Rayleigh quotients gives $\lambda(D)=\lambda_0+O(\delta)$.
+
+For the lower bound, the coupling of Theorem~\ref{thm:isosceles} in $D_0$ has at most three stages (exit from the incomparable region, mirror coupling, and the final median stage), each with conditional survival bound $Ce^{-\lambda_0t}$; summing over the integer parts of the stage durations gives $\sup_{x,y}\Pb(\tau_0>t)\le C(1+t)^2e^{-\lambda_0t}$. Work in blocks of length $T+1$. At the start of a block, project the two current states onto $D_0$, start a fresh copy of this coupling from the projections, and for $T$ units of time drive the two motions in $D$ by the martingale parts $B^X,B^Y$ of the reference motions: if
+$X^0=X^0_{t_k}+B^X+K^{X^0}$ on the block $[t_k,t_k+T]$ is the Skorokhod decomposition of the
+reference motion in $D_0$, with $B^X_{t_k}=0$ (and similarly for $Y^0$), we set $X=\Gamma_D\big(X_{t_k}+B^X\big)$ and
+$Y=\Gamma_D\big(Y_{t_k}+B^Y\big)$ on that block, where $\Gamma_D$ is the Skorokhod map of $D$. The
+reference coupling of a block uses fresh randomness, independent of the past given its
+starting point, so by Theorem~\ref{thm:isosceles} each reference motion is a reflected Brownian
+motion in $D_0$ with respect to the joint filtration $\mathcal G$ of everything constructed so far.
+The reflection term $K^{X^0}=\sum_i n_iL^i$ is a functional of the path of $X^0$ (here $L^i$ is one half of the semimartingale local time at $0$ of the distance of $X^0$ to the line of the $i$-th side, and normally reflected Brownian motion does not hit the corners), so $B^X_{t+s}-B^X_t$ is the same functional of $(X^0_{t+u})_{u\le s}$ as $B^X_s-B^X_0$ is of $(X^0_u)_{u\le s}$. By the Markov property of $X^0$ with respect to $\mathcal G$, given $\mathcal G_t$ this increment has law $N(0,sI)$, so it is independent of $\mathcal G_t$; hence $B^X$ is a $\mathcal G$-Brownian motion, and the same holds for $B^Y$. The two coincide after the reference motions meet. By Lemma~\ref{lem:sync}, at time $T$ the expected separation of the two motions in $D$ is at most
+\[
+ C\big[(1+T)^2e^{-\lambda_0T}+\sqrt{\delta(1+T)}+\delta\big].
+\]
+Finish the block with one unit of mirror coupling in $D$, whose failure probability is at most a constant times the separation at its start (proof of Lemma~\ref{lem:ordered}). The rule also covers the case where the motions in $D$ meet first: if $X$ and $Y$ meet at a time
+$\rho$, in either stage of a block and whether or not the reference motions have met, then from
+$\rho$ on $Y$ is driven by the driving process of $X$, so that $Y=X$ on $[\rho,\infty)$ by
+uniqueness for the Skorokhod problem in $D$, and all later blocks are synchronous. The driving
+process of $Y$ is then a continuous $\mathcal G$-local martingale with quadratic variation $tI$,
+so it is again a $\mathcal G$-Brownian motion by L\'evy's characterization~\cite[Chapter~IV, \S3]{RY99}, and the coupling
+remains co-adapted. The bound is uniform in the states at the start of the block, so the failure probabilities multiply over blocks. With $T=\log(1/\delta)/(2\lambda_0)$ the failure probability of a block is at most $C\sqrt\delta(1+T)^2$, and taking logarithms and dividing by $T+1$ gives the lower bound.
+\end{proof}
+
+\section{Cone orders}\label{sec:cone}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cone}]
+\emph{Necessity.} Let $K$ be such a cone, and let $t$ be a unit tangent of a side. Start two interior points near a relative interior point of that side with difference $v\in K$ small. With positive probability the common driving path stays in a thin tube around a short segment normal to the side, long enough to push both points onto the side before they reach any other side; by the reflection formula in a half-plane, the running minimum of the normal coordinate removes both normal offsets, and the tangential difference is unchanged. So the projection $(t\cdot v)\,t$ of $v$ onto the line of the side must lie in $K$, and by scaling this holds for every $v\in K$. Since $K$ is pointed, one of $t,-t$ lies in $K$ and has nonnegative inner product with every element of $K$, that is, it lies in $K\cap K^*$. If $K$ has aperture $\theta$, then $K\cap K^*$ has aperture $\min\{\theta,\pi-\theta\}\le\pi/2$. Hence the three side directions, as unoriented lines, lie in an arc of length $\pi/2$ of the circle of unoriented directions, which has circumference $\pi$. The three gaps between them on this circle are the three angles of the triangle, so one angle is at least $\pi/2$.
+
+\emph{Sufficiency.} If an angle is at least $\pi/2$, place the triangle as in the proof of Corollary~\ref{cor:nonacute}, so that every side has a tangent with two nonnegative coordinates. By the half-plane argument in that proof, the triangle is closed under coordinatewise minimum and maximum, and the computation in the proof of Lemma~\ref{lem:mirror}, which now has no martingale term, shows that $|(Y_t-X_t)^-|^2$ is nonincreasing (alternatively, apply~\cite[Theorem~2.2]{Ata01} with $V$ the closed quadrant).
+\end{proof}
+
+\section{A numerical check}\label{sec:numerics}
+
+On meshes symmetric under the reflection, the finite-element matrices of the full triangle split exactly into even and odd blocks, so their agreement with the formula of Lemma~\ref{lem:fold} checks the linear algebra rather than the lemma; what the computation shows is convergence of the even and odd eigenvalues, here for acute apex angles $35^\circ$, $60^\circ$ and $80^\circ$ on grids with $12$, $24$ and $48$ subdivisions of the base. With unit base and $48$ subdivisions, the even and odd eigenvalues were $2.82716$ and $7.64318$ at $35^\circ$, $8.77634$ and $8.77545$ at $60^\circ$, and $16.01742$ and $9.53272$ at $80^\circ$; the differences between successive grids shrink by a factor close to $4$, and Richardson extrapolation from $24$ and $48$ subdivisions gives $2.82613$ and $7.63958$, $8.77299$ and $8.77299$, and $16.01159$ and $9.53065$; for the equilateral triangle of unit side the exact value is $8\pi^2/9\approx8.77298$~\cite{LPS12}. The grids break the threefold symmetry, so the two equilateral values differ slightly. The order preservation of Lemma~\ref{lem:lattice}, which is proved above, was also tested on $10{,}920$ rational instances for one triangle.
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Does every acute triangle with three distinct angles admit an efficient co-adapted coupling of reflected Brownian motions? The order argument of Theorem~\ref{thm:right} cannot be used there, since by Proposition~\ref{prop:cone} no closed cone order is preserved by the synchronous coupling in an acute triangle, and the proof of Theorem~\ref{thm:isosceles} relies on folding along the axis of symmetry, which a generic acute triangle does not have.
+\item Is the loss $\lambda_0-\kappa(D)$ in Theorem~\ref{thm:approx} of order $\delta$ rather than $\log\log(1/\delta)/\log(1/\delta)$? The loss comes from the block construction, which pays one unit of mirror coupling in $D$ at the end of each block while the block length has to grow as $\delta\to0$; the argument gives no way to avoid this cost.
+\item Is there a time-homogeneous Markovian coupling that is uniformly efficient in triangles close to an isosceles triangle? The coupling of Theorem~\ref{thm:approx} is co-adapted but runs on a deterministic clock, so it is not time-homogeneous, and the folding argument of Theorem~\ref{thm:isosceles} relies on exact symmetry.
+\item Which convex polygons admit a uniformly efficient co-adapted coupling? The proof of Corollary~\ref{cor:nonacute} uses only that, after a rotation, the closed polygon is a lattice for the coordinatewise order, which holds when the side directions lie in a closed arc of length $\pi/2$; for other polygons the supporting half-planes are not lattices and Lemma~\ref{lem:mirror} does not apply.
+\item Does the order argument extend to simplices in $\mathbb R^d$, $d\ge3$? Lemma~\ref{lem:lattice} and the proof of Lemma~\ref{lem:mirror} use only convexity and the lattice property, but a simplex in dimension three or more is a lattice for a coordinatewise order only in special positions, and we do not know whether the mirror coupling, which reflects the noise in one direction only, preserves an order in a larger class.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Section~\ref{sec:numerics} are in the repository
+\url{https://github.com/yspennstate/efficient-couplings-right-isosceles-triangles}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems, the proposition, their proofs and the programs of Section~\ref{sec:numerics} were produced by agents running OpenAI's Codex (GPT-6.2) and Anthropic's Claude. Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The mirror coupling and the framework of efficient couplings are due to Burdzy and Kendall~\cite{BK00}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AB04}
+R.~Atar and K.~Burdzy,
+\emph{On Neumann eigenfunctions in lip domains},
+J.\ Amer.\ Math.\ Soc.\ \textbf{17} (2004), 243--265. \url{https://doi.org/10.1090/S0894-0347-04-00453-9}
+
+\bibitem{Ata01}
+R.~Atar,
+\emph{Invariant wedges for a two-point reflecting Brownian motion and the ``hot spots'' problem},
+Electron.\ J.\ Probab.\ \textbf{6} (2001), 1--19. \url{https://doi.org/10.1214/EJP.v6-91}
+
+\bibitem{BB99}
+R.~Ba\~nuelos and K.~Burdzy,
+\emph{On the ``hot spots'' conjecture of J.~Rauch},
+J.\ Funct.\ Anal.\ \textbf{164} (1999), 1--33. \url{https://doi.org/10.1006/jfan.1999.3397}
+
+\bibitem{BK00}
+K.~Burdzy and W.~S.~Kendall,
+\emph{Efficient Markovian couplings: examples and counterexamples},
+Ann.\ Appl.\ Probab.\ \textbf{10} (2000), 362--409. \url{https://doi.org/10.1214/aoap/1019487348}
+
+\bibitem{BPY89}
+M.~T.~Barlow, J.~W.~Pitman and M.~Yor,
+\emph{On Walsh's Brownian motions},
+S\'eminaire de Probabilit\'es XXIII, Lecture Notes in Math.\ \textbf{1372}, Springer, Berlin, 1989, 275--293.
+\url{http://www.numdam.org/item/SPS_1989__23__275_0}
+
+\bibitem{Bur}
+K.~Burdzy,
+\emph{Open problems}, \url{https://sites.math.washington.edu/~burdzy/open_mathjax.php}, Problem~4.
+
+\bibitem{Gri75}
+D.~Griffeath,
+\emph{A maximal coupling for Markov chains},
+Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{31} (1975), 95--106. \url{https://doi.org/10.1007/BF00539434}
+
+\bibitem{LPS12}
+R.~S.~Laugesen, Z.~C.~Pan and S.~S.~Son,
+\emph{Neumann eigenvalue sums on triangles are (mostly) minimal for equilaterals},
+Math.\ Inequal.\ Appl.\ \textbf{15} (2012), 381--394. \url{https://doi.org/10.7153/mia-15-32}
+
+\bibitem{LS84}
+P.-L.~Lions and A.-S.~Sznitman,
+\emph{Stochastic differential equations with reflecting boundary conditions},
+Comm.\ Pure Appl.\ Math.\ \textbf{37} (1984), 511--537. \url{https://doi.org/10.1002/cpa.3160370408}
+
+\bibitem{Pit76}
+J.~W.~Pitman,
+\emph{On coupling of Markov chains},
+Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{35} (1976), 315--322. \url{https://doi.org/10.1007/BF00532957}
+
+\bibitem{RY99}
+D.~Revuz and M.~Yor,
+\emph{Continuous Martingales and Brownian Motion}, 3rd ed.,
+Grundlehren Math.\ Wiss.\ \textbf{293}, Springer, Berlin, 1999. \url{https://doi.org/10.1007/978-3-662-06400-9}
+
+\bibitem{Slo93}
+L.~S\l{}omi\'nski,
+\emph{On existence, uniqueness and stability of solutions of multidimensional SDE's with reflecting boundary conditions},
+Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist.\ \textbf{29} (1993), 163--198.
+\url{http://www.numdam.org/item?id=AIHPB_1993__29_2_163_0}
+
+\bibitem{SS90}
+M.~Yu.~Sverchkov and S.~N.~Smirnov,
+\emph{Maximal coupling of D-valued processes},
+Soviet Math.\ Dokl.\ \textbf{41} (1990), no.~2, 352--354.
+
+\bibitem{Tan79}
+H.~Tanaka,
+\emph{Stochastic differential equations with reflecting boundary condition in convex regions},
+Hiroshima Math.\ J.\ \textbf{9} (1979), 163--177. \url{https://doi.org/10.32917/hmj/1206135203}
+
+\bibitem{Wal78}
+J.~B.~Walsh,
+\emph{A diffusion with a discontinuous local time},
+Ast\'erisque \textbf{52--53} (1978), 37--45. \url{http://www.numdam.org/item/AST_1978__52-53__37_0}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
